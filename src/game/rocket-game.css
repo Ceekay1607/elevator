@@ -1,0 +1,24 @@
+/* Lớp phủ game "Tên Lửa Bắn Gà": màu pastel tươi, chữ to cho trẻ em. Có .theme-keep nên giao diện sáng không đảo màu game. */
+.rg { position: fixed; inset: 0; z-index: 100; background: #2B2563; overscroll-behavior: contain; font-family: 'Be Vietnam Pro', system-ui, sans-serif; outline: none; user-select: none; -webkit-user-select: none; }
+.rg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.rg-tools { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 10px; z-index: 2; }
+.rg-btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #FF9EC4; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #D96F9B; transition: transform .15s ease, box-shadow .15s ease; }
+.rg-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #D96F9B; }
+.rg-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #D96F9B; }
+.rg-btn:focus-visible, .rg-play:focus-visible { outline: 3px solid #FFE66D; outline-offset: 3px; }
+.rg-bomb { position: absolute; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 60px; height: 60px; z-index: 2; background: #8FD3FF; box-shadow: 0 4px 0 #5AA9D6; }
+.rg-bomb:hover { box-shadow: 0 6px 0 #5AA9D6; } .rg-bomb:active { box-shadow: 0 2px 0 #5AA9D6; }
+.rg-screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; overflow: auto; background: rgba(43, 37, 99, .35); }
+.rg-card { width: 100%; max-width: 440px; padding: 24px 24px 26px; border-radius: 28px; background: #FFF8FB; color: #4A3B78; text-align: center; box-shadow: 0 10px 0 #C9B8FF, 0 24px 40px rgba(0, 0, 0, .25); }
+.rg-card h2 { margin: 0 0 8px; font-size: 32px; font-weight: 800; color: #FF6F9F; }
+.rg-card p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.rg-card ul { margin: 0 0 14px; padding: 0; list-style: none; text-align: left; font-size: 15px; line-height: 1.45; }
+.rg-card li { margin: 0 0 6px; padding: 8px 12px; border-radius: 14px; background: #F3EEFF; }
+.rg-card li b { color: #FF6F9F; }
+.rg-best { font-size: 18px; }
+.rg-score { font-size: 56px !important; font-weight: 800; color: #FFA94D; margin: 0 0 4px !important; }
+.rg-play { padding: 14px 36px; border: 0; border-radius: 999px; background: #FFB347; color: #fff; font: 800 22px/1 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 0 #E08A1E; transition: transform .15s ease, box-shadow .15s ease; }
+.rg-play:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 0 #E08A1E; }
+.rg-play:active { transform: translateY(3px); box-shadow: 0 3px 0 #E08A1E; }
+@media (max-width: 480px) { .rg-card { padding: 20px 16px 22px; } .rg-card h2 { font-size: 28px; } .rg-card ul { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .rg-btn, .rg-play { transition: none; } .rg-btn:hover, .rg-play:hover { transform: none; } }

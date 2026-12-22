@@ -1,12 +1,15 @@
 // Trang thang máy tách riêng từ màn Vận hành > Sơ đồ thang máy của T-EstateOne, chạy độc lập không cần API.
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Moon, Rocket, Sun } from 'lucide-react'
 import { OpsContext } from './ops/useOps'
 import { createLiftSource } from './ops/sim'
 import { theme } from './theme'
 import OpsLift from './pages/ops/OpsLift'
 import './pages/ops/ops.css'
 import './pages/ops/layout.css'
+
+// Mini game chỉ tải khi bấm nút tên lửa.
+const RocketGame = lazy(() => import('./game/RocketGame'))
 
 const reduced = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false
 
@@ -28,6 +31,9 @@ export default function App() {
   const [V, setV] = useState(() => ({ page: 'lift', lift: 'S1', big: false, still: reduced() }))
   const [zoom] = useState(() => new Map())
   const [tip, setTip] = useState(null)
+  const [game, setGame] = useState(false)
+  const rocketRef = useRef()
+  const closeGame = useCallback(() => { setGame(false); requestAnimationFrame(() => rocketRef.current?.focus()) }, [])
   const mode = useSyncExternalStore(theme.subscribe.bind(theme), () => theme.value)
   useEffect(() => source.start(), [source])
   useEffect(() => source.setStill(V.still), [source, V.still])
@@ -55,6 +61,10 @@ export default function App() {
       <button type="button" className="lift-theme" onClick={() => theme.toggle()} aria-label={mode === 'light' ? 'Giao diện tối' : 'Giao diện sáng'} title={mode === 'light' ? 'Giao diện tối' : 'Giao diện sáng'}>
         {mode === 'light' ? <Moon size={18} /> : <Sun size={18} />}
       </button>
+      <button ref={rocketRef} type="button" className="lift-rocket" onClick={() => setGame(true)} aria-label="Chơi game tên lửa" title="Chơi game tên lửa">
+        <Rocket size={20} />
+      </button>
+      {game && <Suspense fallback={null}><RocketGame onClose={closeGame} /></Suspense>}
     </div>
   </OpsContext.Provider>
 }
