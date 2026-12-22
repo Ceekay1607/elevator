@@ -1,0 +1,206 @@
+/* Trang dịch vụ (Bảo trì, Cư dân và dịch vụ): vừa khít chiều cao màn hình, bảng cuộn bên trong khung. */
+.ops .svcpage{display:flex;flex-direction:column;gap:14px;min-height:0}
+.ops .ops-main.fit>.svcpage{flex:1;height:100%}
+.ops .svcpage>.heading{margin:0;flex:none}
+
+.ops .svctabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #1c253b;flex:none}
+.ops .svctabs button{min-height:34px;padding:0 15px;border-radius:999px;border:1px solid #2b3a5c;background:#111a2e;color:#c9d4e6;font-size:13px;font-weight:600;cursor:pointer}
+.ops .svctabs button:hover{border-color:#3b4f78;color:#fff}
+.ops .svctabs button.on{background:#2fbf86;border-color:#2fbf86;color:#06140e}
+
+.ops .svckpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;flex:none}
+.ops .svckpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px}
+.ops .svckpi span{font-size:12.5px;color:#a3b1c9}
+.ops .svckpi strong{font-size:24px;line-height:1.15;color:#f2f6fc}
+.ops .svckpi small{font-size:11.5px;color:#8e9eb0}
+.ops .svckpi .tone-ok,.ops .okc{color:#3fcf95}
+.ops .svckpi .tone-warn,.ops .warnc{color:#f0b14a}
+.ops .svckpi .tone-bad,.ops .badc{color:#ff7a62}
+.ops .svckpi .tone-blue,.ops .bluec{color:#8fb8ff}
+.ops .badc{font-weight:700}
+
+/* Phần thân chiếm phần còn lại. one: một khung; side: khung chính + cột phải; amen: 2 khung trên + ảnh dưới; locker: tủ + bảng. */
+.ops .svcbody{flex:1;min-height:0;display:grid;gap:12px;grid-template-rows:minmax(0,1fr)}
+.ops .svcbody.one{grid-template-columns:minmax(0,1fr)}
+.ops .svcbody.side{grid-template-columns:minmax(0,1fr) minmax(260px,300px)}
+.ops .svcbody.side.wide{grid-template-columns:minmax(0,1fr) minmax(300px,340px)}
+.ops .svcbody.amen{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(150px,.8fr)}
+.ops .svcbody.amen .photos{grid-column:1/-1}
+.ops .svcbody.locker{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
+.ops .svcstack{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;scrollbar-width:thin}
+
+.ops .svcpanel{display:flex;flex-direction:column;min-height:0;padding:14px 16px;border-radius:14px;gap:8px}
+.ops .svcpanel>h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:14px;color:#f2f6fc;flex:none}
+.ops .svcpanel>h2 small{font-size:11.5px;font-weight:500;color:#8e9eb0}
+.ops .svcscroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.ops .svcnote{margin:0;font-size:11.5px;color:#8e9eb0;flex:none}
+.ops .svctext{margin:0;font-size:12.5px;line-height:1.5;color:#c9d4e6}
+.ops .svcsub{font-size:11.5px;color:#8e9eb0}
+.ops .muted{color:#a3b1c9}
+
+.ops .svctable{width:100%;border-collapse:collapse;font-size:13px}
+.ops .svctable th{position:sticky;top:0;z-index:1;background:#0f1524;text-align:left;font-size:12px;font-weight:600;color:#a3b1c9;padding:8px 10px;border-bottom:1px solid #24314f;white-space:nowrap}
+.ops .svctable td{padding:8px 10px;border-bottom:1px solid #1c253b;color:#e8eef7;vertical-align:middle}
+.ops .svctable td b{font-weight:600;color:#f2f6fc}
+.ops .svctable tr.click{cursor:pointer}
+.ops .svctable tr.click:hover td{background:#141e34}
+.ops .svctable tr.on td{background:#17243f}
+
+.ops .svcpill,.ops .svcpill.ok,.ops .svcpill.warn,.ops .svcpill.bad,.ops .svcpill.blue,.ops .svcpill.mute{background:none;display:inline-flex;align-items:center;white-space:nowrap;padding:2px 8px;border-radius:6px;border:1px solid currentColor;font-size:11.5px;font-weight:600;line-height:1.5}
+.ops .svcpill.p-ok{color:#3fcf95}.ops .svcpill.p-warn{color:#f0b14a}.ops .svcpill.p-bad{color:#ff7a62}.ops .svcpill.p-blue{color:#8fb8ff}.ops .svcpill.p-mute{color:#8e9eb0}
+
+.ops .svcbars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ops .svcbars li{display:grid;grid-template-columns:minmax(0,1fr) 70px 54px;align-items:center;gap:10px;font-size:12.5px;color:#c9d4e6}
+.ops .svcbars i{height:6px;border-radius:3px;background:#1b2844;overflow:hidden}
+.ops .svcbars i b{display:block;height:100%;border-radius:3px;background:#7fb0ff}
+.ops .svcbars em{font-style:normal;font-weight:700;text-align:right;color:#f2f6fc}
+.ops .svclist{list-style:none;margin:0;padding:0}
+.ops .svclist li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1c253b;font-size:12.5px;color:#c9d4e6}
+.ops .svclist li:last-child{border-bottom:0}
+.ops .svclist b{color:#f2f6fc}
+.ops .svcwide{width:100%;min-height:40px;flex:none}
+
+/* Ảnh tiện ích */
+.ops .svcphotos{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ops .svcphotos figure{position:relative;margin:0;min-height:0;border-radius:10px;overflow:hidden;background:#111a2e}
+.ops .svcphotos img{width:100%;height:100%;object-fit:cover;display:block}
+.ops .svcphotos figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:#0a1020cc;color:#e8eef7;font-size:11.5px}
+
+/* Tủ đồ */
+.ops .lockergrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ops .lockergrid .cell{aspect-ratio:1.25;min-height:0;padding:0;border:0;border-radius:6px;background:#1b2844;color:#6f7f9b;font-size:11px;font-weight:700}
+.ops .lockergrid .cell:not(:disabled){cursor:pointer}
+.ops .lockergrid .cell.wait{background:#2fbf86;color:#06140e}
+.ops .lockergrid .cell.robot{background:#9cc3ff;color:#0a1a33}
+.ops .lockergrid .cell.late{background:#f0a23a;color:#1c1203}
+.ops .lockergrid .cell.on{outline:2px solid #fff;outline-offset:1px}
+.ops .lockerkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#a3b1c9}
+.ops .lockerkey span{display:inline-flex;align-items:center;gap:6px}
+.ops .lockerkey i{width:10px;height:10px;border-radius:3px;background:#1b2844}
+.ops .lockerkey i.wait{background:#2fbf86}.ops .lockerkey i.robot{background:#9cc3ff}.ops .lockerkey i.late{background:#f0a23a}
+
+/* Soạn thông báo */
+.ops .compose{overflow:auto;scrollbar-width:thin}
+.ops .compose>small{font-size:11.5px;color:#a3b1c9}
+.ops .compose .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ops .compose .chips button{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid #2b3a5c;background:#111a2e;color:#c9d4e6;font-size:12px;cursor:pointer}
+.ops .compose .chips button[aria-pressed=true]{background:#2fbf86;border-color:#2fbf86;color:#06140e;font-weight:700}
+.ops .compose input,.ops .compose textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid #2b3a5c;background:#0d1527;color:#e8eef7;font:inherit;font-size:13px;resize:vertical}
+.ops .compose input:focus,.ops .compose textarea:focus{outline:2px solid #2fbf86;outline-offset:0;border-color:transparent}
+.ops .svcchan{font-size:12px;color:#a3b1c9;padding-top:6px;border-top:1px solid #1c253b}
+.ops .svcchan b{color:#f2f6fc}
+.ops .compose .primary{min-height:40px}
+.ops .svcdone{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:12px;color:#3fcf95}
+
+/* Tem QR */
+.ops .qrtag{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;color:#14203a}
+.ops .qrart{width:96px;height:96px;fill:#0b1220}
+.ops .qrtag div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ops .qrtag small{font-size:10px;font-weight:700;color:#1f8f62;letter-spacing:.5px}
+.ops .qrtag b{font-size:15px;color:#0b1220;overflow-wrap:anywhere}
+.ops .qrtag span{font-size:12px;color:#26324d}
+.ops .qrtag em{font-style:normal;font-size:11px;color:#5a6782}
+.ops .svchist{list-style:none;margin:0;padding:0}
+.ops .svchist li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid #1c253b;font-size:12px;color:#a3b1c9}
+.ops .svchist b{color:#f2f6fc;font-weight:600}
+
+@media(max-width:1180px){
+ .ops .svcbody.side,.ops .svcbody.side.wide,.ops .svcbody.locker{grid-template-columns:minmax(0,1fr)}
+ .ops .svcbody,.ops .svcbody.amen{grid-template-rows:none}
+ .ops .svcbody.amen{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){.ops .svckpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Cột phải: thẻ giữ chiều cao tự nhiên, cả cột cuộn khi không đủ chỗ. */
+.ops .svcstack>.svcpanel{flex:none}
+.ops .svcbody.side{grid-template-columns:minmax(0,1fr) minmax(300px,340px)}
+.ops .qrtag{grid-template-columns:84px minmax(0,1fr)}
+.ops .qrart{width:84px;height:84px}
+.ops .qrtag em,.ops .svcbars em{width:auto;height:auto;display:block;background:none}
+.ops .svcbody.amen{grid-template-rows:minmax(0,1fr) minmax(130px,.6fr)}
+/* Khung chính + cột phải theo lưới 4 cột của hàng chỉ số (3 + 1), mép các ô thẳng hàng. */
+@media(min-width:1181px){
+ .ops .svcbody.side,.ops .svcbody.side.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ops .svcbody.side>:first-child{grid-column:span 3}
+}
+/* Tem QR: kéo dài hết phần còn lại của cột, mã QR lớn ở trên, thông tin bên dưới. */
+.ops .svcstack>.qrcard{flex:1 0 auto}
+.ops .qrtag{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px;padding:16px 14px}
+.ops .qrart{width:min(150px,100%);height:auto;aspect-ratio:1}
+.ops .qrtag div{align-items:center}
+.ops .qrtag b{font-size:16px}
+.ops .svcpage .svcbody{padding:0}
+.ops .qrart{width:min(118px,100%)}
+/* Thẻ tem QR chiếm trọn cột phải; lịch sử cuộn bên trong nếu dài. */
+.ops .svcstack>.qrcard{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
+.ops .qrcard .qrtag{flex:1 0 auto;align-content:center}
+.ops .qrart{width:min(150px,100%)}
+/* Tủ đồ: lớp trạng thái riêng (s-*) để không dính kiểu chung .robot; bố cục 1 + 3 theo hàng chỉ số. */
+.ops .lockergrid .cell{display:grid;place-items:center;text-align:center;border:0;outline-offset:1px}
+.ops .lockergrid .cell.s-wait{background:#2fbf86;color:#06140e}
+.ops .lockergrid .cell.s-robot{background:#9cc3ff;color:#0a1a33}
+.ops .lockergrid .cell.s-late{background:#f0a23a;color:#1c1203}
+.ops .lockerkey i{display:inline-block;flex:none;width:10px;height:10px;border-radius:3px;background:#1b2844}
+.ops .lockerkey i.s-wait{background:#2fbf86}.ops .lockerkey i.s-robot{background:#9cc3ff}.ops .lockerkey i.s-late{background:#f0a23a}
+@media(min-width:1181px){
+ .ops .svcbody.locker{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ops .svcbody.locker>:last-child{grid-column:span 3}
+}
+/* Lưới tủ giãn theo chiều cao khung, ô cao vừa đủ đọc mã. */
+.ops .svcbody.locker>section:first-child .lockergrid{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(34px,1fr));max-height:420px}
+.ops .svcbody.locker .lockergrid .cell{aspect-ratio:auto;height:100%;font-size:12px}
+.ops .svcbody.locker>section:first-child{justify-content:flex-start}
+/* Hàng chỉ số ở các trang không dùng khung dịch vụ: cách nội dung bên dưới một khoảng. */
+.ops .svckpis.kpis{margin:0 0 14px}
+.ops .svcpage .svckpis.kpis{margin:0}
+.ops .svckpi.kpi{text-align:left;border:1px solid #1c253b;cursor:pointer;font:inherit;align-items:flex-start}
+.ops .svckpi.kpi:hover{border-color:#3b4f78}
+.ops .svckpi.kpi:hover strong{color:#8fb8ff}
+.ops .svckpi strong small{font-size:13px;font-weight:500;color:#a3b1c9}
+.ops .svckpi small.sub{font-size:11.5px;color:#8e9eb0}
+.ops .iocfirst>.svckpis,.ops .ops-main.fit>.svckpis{flex:none}
+
+/* ===== Kích thước chung cho mọi trang Vận hành (trang mới và trang cũ trong console), để đổi trang không bị nhảy =====
+   Tiêu đề: dòng nhỏ 12px + tiêu đề 26px; cách hàng chỉ số 16px. Thẻ chỉ số cao 96px, nhãn 12px, số 24px, dòng phụ 12px. */
+.ops .heading{min-height:53px;margin:0 0 16px;align-items:flex-end}
+.ops .heading .kicker{line-height:16px}
+.ops .heading h1{font-size:26px;line-height:33px;margin-top:4px;letter-spacing:-.02em}
+.ops .svcpage{gap:0}
+.ops .svcpage>.svckpis{margin-bottom:14px}
+.ops .heading .svctabs{padding:0;border:0;justify-content:flex-end}
+.ops .svckpi{height:96px;box-sizing:border-box;padding:14px 16px;gap:2px;overflow:hidden}
+.ops .svckpi>span{font-size:12px;line-height:16px}
+.ops .svckpi strong{font-size:24px;line-height:32px;margin-top:4px;font-weight:700;letter-spacing:-.01em}
+.ops .svckpi>small,.ops .svckpi small.sub{font-size:12px;line-height:16px}
+@media(max-height:945px) and (min-width:901px){.ops .heading{min-height:53px;margin-bottom:16px}}
+/* Thẻ chỉ số: nội dung luôn bám mép trên, thẻ có hay không có dòng phụ đều thẳng hàng. */
+.ops .svckpi,.ops .svckpi.kpi{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+/* Khoảng cách tiêu đề → chỉ số 12px, chỉ số → nội dung 14px, giống nhau ở mọi trang và mọi chiều cao màn hình. */
+.ops .ops-main .heading,.ops .ops-main .svcpage>.heading{min-height:53px;margin:0 0 12px}
+.ops .ops-main .svckpis.kpis,.ops .ops-main .svcpage>.svckpis{margin:0 0 14px}
+/* Trung tâm điều hành: khung Tòa nhà chiếm 3 cột, cột cảnh báo 1 cột, thẳng mép với hàng chỉ số. */
+@media(min-width:1141px){
+ .ops .ops-main .iocgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .ops .ops-main .iocgrid>:first-child{grid-column:span 3}
+}
+/* Sơ đồ điện nước, thang máy, Đội robot: sơ đồ 3 cột + cột chi tiết 1 cột, cùng lưới với hàng chỉ số. */
+@media(min-width:1141px){
+ .ops .ops-main .workspace{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .ops .ops-main .workspace>:first-child{grid-column:span 3}
+}
+/* Cột cảnh báo hẹp (1 trong 4 cột): thanh tab thu gọn, không bị cắt; nếu vẫn thiếu chỗ thì cuộn ngang. */
+.ops .ops-main .feedtabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}
+.ops .ops-main .feedtabs button{flex:none;white-space:nowrap}
+@media(max-width:1500px){
+ .ops .ops-main .feedtabs button{padding-inline:6px;font-size:12px;gap:4px}
+ .ops .ops-main .feedtabs .count{min-width:16px;height:16px;font-size:10px;padding:0 4px}
+}
+@media(max-width:1500px){
+ .ops .ops-main .feedtabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+ .ops .ops-main .feedtabs button{justify-content:center;padding:6px 4px}
+}
+/* Trang sơ đồ (fit): thẻ số liệu gọn một dòng để sơ đồ bên dưới được cao hơn */
+.ops .ops-main.fit>.svckpis{gap:8px;margin-bottom:8px}
+.ops .ops-main.fit>.svckpis .svckpi{height:auto;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 14px;border-radius:10px;min-width:0}
+.ops .ops-main.fit>.svckpis .svckpi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ops .ops-main.fit>.svckpis .svckpi strong{font-size:17px;white-space:nowrap}
+.ops .ops-main.fit>.svckpis .svckpi small.sub{display:none}

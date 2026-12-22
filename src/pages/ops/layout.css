@@ -1,0 +1,44 @@
+/* Khung màn Vận hành trong console: thanh công cụ trên cùng, phần chính cuộn bên trong, vừa chiều cao màn hình. */
+.cx-ops .cx-inner > main.ops { box-sizing: border-box; flex: 1 1 0; min-width: 0; margin: 14px 14px 14px 0; padding: 14px 18px 16px; border-radius: 20px; background: #0d1527; border: 1px solid #1b2844; display: flex; flex-direction: column; gap: 14px; font: 14px/1.5 'Be Vietnam Pro', Arial, sans-serif; color: var(--ink); }
+.ops .ops-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: none; }
+.ops .ops-tools .seg { flex-wrap: wrap; }
+.ops .ops-tools .seg button svg { width: 15px; }
+.ops .ops-main { flex: 1; min-width: 0; }
+@media (min-width: 901px) {
+  .cx-ops .cx-inner { height: calc(100vh - 73px); min-height: 0; }
+  .cx-ops .cx-inner > aside { overflow-y: auto; }
+  .cx-ops .cx-inner > main.ops { min-height: 0; height: calc(100% - 28px); }
+}
+@media (max-width: 900px) {
+  .cx-ops .cx-inner > main.ops { margin: 0; border-radius: 16px 16px 0 0; padding: 12px; }
+  .ops .ops-tools .clock { display: none; }
+}
+/* Ô .panel chung của app xếp dọc và có khoảng đệm; khung của màn Vận hành tự định nghĩa bố cục nên bỏ các giá trị đó. */
+main.ops :where(.panel) { display: block; flex-direction: initial; padding: 0; gap: normal; min-width: 0; }
+main.ops :where(.panel select) { width: auto; min-height: 34px; }
+
+/* ===== Giao diện tối theo G.Empire ===== */
+main.ops { color-scheme: dark; }
+/* Mặt bằng, sơ đồ thang máy, bản đồ robot, hình minh họa thiết bị vẽ bằng màu sáng: đảo sáng tối, giữ tông màu.
+   Chấm cảnh báo, tuyến robot tô sáng và nhãn màu được đảo ngược lần nữa để giữ màu gốc. */
+.ops svg.art:not(.dwg), .ops .photo.hero > svg, .ops .camtile > svg, .ops .unitloc svg, .ops .camlarge2 > svg { filter: invert(.92) hue-rotate(180deg) saturate(1.15); }
+.ops svg.art:not(.dwg) :is(.adot, .rbot, .robot, image), .ops svg.art:not(.dwg) [fill="#ffb703"], .ops svg.art:not(.dwg) [stroke="#ffb703"] { filter: invert(1) hue-rotate(180deg); }
+.ops .sheet { background-color: #0f182b; background-image: radial-gradient(#22304d .92px, transparent 1px); border-color: #1b2844; }
+.ops .mep3d { background: radial-gradient(120% 90% at 50% 10%, #18233d, #0b1222); }
+.ops .m3labels span { color: #e8eef7; background: #131d33e0; border-color: #2b3a5c; }
+.ops .m3panel, .ops .m3note { background: #131d33ee; border-color: #2b3a5c; color: #c9d4e6; }
+.ops .m3panel label { color: #c9d4e6; }
+/* Lớp .legend chung của app có nền trắng: bỏ trong màn Vận hành. */
+main.ops :where(.legend) { background: transparent; border-color: #24314f; box-shadow: none; }
+main.ops :where(.facts) { background: transparent; border-color: #24314f; color: inherit; }
+main.ops :where(.facts) :is(dt) { color: #a3b1c9; }
+/* Không dùng thẻ bao ngoài: nội dung đặt thẳng trên nền app, lề giống các trang console khác (24px 28px). */
+.cx-ops .cx-inner > main.ops { background: transparent; border: 0; border-radius: 0; margin: 0; padding: 24px 28px; }
+@media (min-width: 901px) { .cx-ops .cx-inner > main.ops { height: 100%; } }
+/* Thanh cuộn sát mép phải: lề phải nằm trong khung cuộn thay vì ở khung ngoài. */
+.cx-ops .cx-inner > main.ops { padding-right: 0; }
+@media (min-width: 901px) { .ops .ops-main { margin-right: 0 !important; padding-right: 28px !important; scrollbar-gutter: stable; } }
+/* Lề nằm trong vùng cuộn: khung ngoài không đệm, nên nội dung không bị cắt ở mép trên, dưới; thanh cuộn vẫn sát mép phải. */
+.cx-ops .cx-inner > main.ops { padding: 0 !important; gap: 0; }
+@media (min-width: 901px) { .ops .ops-main { padding: 24px 28px 24px 28px !important; } }
+@media (max-width: 900px) { .ops .ops-main { padding: 16px; } }

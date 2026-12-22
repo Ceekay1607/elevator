@@ -1,0 +1,257 @@
+{
+ "levels": [
+  {
+   "floor": -2,
+   "label": "B2",
+   "elevation": -6.9,
+   "height": 3.0,
+   "plan": false
+  },
+  {
+   "floor": -1,
+   "label": "B1",
+   "elevation": -3.9,
+   "height": 3.9,
+   "plan": false
+  },
+  {
+   "floor": 1,
+   "label": "1",
+   "elevation": 0,
+   "height": 4.5,
+   "plan": false
+  },
+  {
+   "floor": 2,
+   "label": "2",
+   "elevation": 4.5,
+   "height": 3.7,
+   "plan": false
+  },
+  {
+   "floor": 3,
+   "label": "3",
+   "elevation": 8.2,
+   "height": 3.4,
+   "plan": false
+  },
+  {
+   "floor": 4,
+   "label": "4",
+   "elevation": 11.6,
+   "height": 3.4,
+   "plan": false
+  },
+  {
+   "floor": 5,
+   "label": "5",
+   "elevation": 15.0,
+   "height": 3.9,
+   "plan": false
+  },
+  {
+   "floor": 6,
+   "label": "6",
+   "elevation": 18.9,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 7,
+   "label": "7",
+   "elevation": 22.1,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 8,
+   "label": "8",
+   "elevation": 25.3,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 9,
+   "label": "9",
+   "elevation": 28.5,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 10,
+   "label": "10",
+   "elevation": 31.7,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 11,
+   "label": "11",
+   "elevation": 34.9,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 12,
+   "label": "12",
+   "elevation": 38.1,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 13,
+   "label": "13",
+   "elevation": 41.3,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 14,
+   "label": "14",
+   "elevation": 44.5,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 15,
+   "label": "15",
+   "elevation": 47.7,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 16,
+   "label": "16",
+   "elevation": 50.9,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 17,
+   "label": "17",
+   "elevation": 54.1,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 18,
+   "label": "18",
+   "elevation": 57.3,
+   "height": 3.2,
+   "plan": true
+  },
+  {
+   "floor": 19,
+   "label": "19",
+   "elevation": 60.5,
+   "height": 3.2,
+   "plan": true
+  }
+ ],
+ "lifts": [
+  {
+   "id": "P1",
+   "name": "Thang khách P1",
+   "kind": "Khách",
+   "cap": "1.000 kg · 13 người",
+   "speed": "2,5 m/s",
+   "floor": "12",
+   "seq": 1,
+   "load": 35,
+   "trips": 142,
+   "state": "run",
+   "maint": "02/12"
+  },
+  {
+   "id": "P2",
+   "name": "Thang khách P2",
+   "kind": "Khách",
+   "cap": "1.000 kg · 13 người",
+   "speed": "2,5 m/s",
+   "floor": "1",
+   "seq": 1,
+   "load": 0,
+   "trips": 128,
+   "state": "run",
+   "maint": "02/12"
+  },
+  {
+   "id": "P3",
+   "name": "Thang khách P3",
+   "kind": "Khách",
+   "cap": "1.000 kg · 13 người",
+   "speed": "2,5 m/s",
+   "floor": "5",
+   "seq": 1,
+   "load": 20,
+   "trips": 131,
+   "state": "run",
+   "maint": "09/12"
+  },
+  {
+   "id": "P4",
+   "name": "Thang khách P4",
+   "kind": "Khách",
+   "cap": "1.000 kg · 13 người",
+   "speed": "2,5 m/s",
+   "floor": "1",
+   "seq": 0,
+   "load": 0,
+   "trips": 57,
+   "state": "maint",
+   "maint": "Đang bảo trì định kỳ"
+  },
+  {
+   "id": "S1",
+   "name": "Thang dịch vụ S1",
+   "kind": "Dịch vụ",
+   "cap": "1.600 kg · 21 người",
+   "speed": "1,75 m/s",
+   "floor": "9",
+   "seq": 1,
+   "load": 12,
+   "trips": 96,
+   "state": "run",
+   "maint": "25/11",
+   "robot": true
+  }
+ ],
+ "liftPlan": {
+  "P1": [
+   "12",
+   "17",
+   "1",
+   "6",
+   "14",
+   "1"
+  ],
+  "P2": [
+   "1",
+   "10",
+   "B1",
+   "1",
+   "19",
+   "1"
+  ],
+  "P3": [
+   "5",
+   "B1",
+   "8",
+   "1",
+   "15",
+   "B2"
+  ],
+  "P4": [
+   "1"
+  ],
+  "S1": [
+   "9",
+   "1",
+   "B1",
+   "1",
+   "9",
+   "19",
+   "1"
+  ]
+ }
+}

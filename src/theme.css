@@ -1,0 +1,12 @@
+/* Giao diện sáng: đảo sáng tối cả trang rồi xoay màu nửa vòng để màu nhấn giữ đúng sắc.
+   Ảnh, video, cảnh 3D, bản đồ và các khung cần giữ màu gốc được đảo lại lần nữa nên trông y như bản tối. */
+html[data-theme=light] { filter: invert(1) hue-rotate(180deg); background: #0A1020; }
+html[data-theme=light] :is(img, video, canvas, iframe) { filter: invert(1) hue-rotate(180deg); }
+/* Khung giữ nguyên cả lớp phủ bên trên (ghim, nhãn, khung nhận diện trên video): đảo lại cả khung, phần tử bên trong không đảo thêm.
+   .theme-keep: gắn cho khung nào cần giữ màu gốc, ví dụ bản vẽ nền sáng, ô số kiểu Excel. */
+html[data-theme=light] :is(.stage, .cx-near-map, .maplibregl-map, .cx-hero, [style*="background"][style*="url("], .anatomy, .camtile, .cw-cam, :has(> video), .theme-keep) { filter: invert(1) hue-rotate(180deg); }
+html[data-theme=light] :is(.stage, .cx-near-map, .maplibregl-map, .cx-hero, [style*="background"][style*="url("], .anatomy, .camtile, .cw-cam, :has(> video), .theme-keep) :is(img, video, canvas, iframe, .stage, .cx-near-map, .maplibregl-map, .cx-hero, [style*="background"][style*="url("], .anatomy, .camtile, .cw-cam, :has(> video), .theme-keep) { filter: none; }
+.cx-theme { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #2B3A5C; border-radius: 50%; background: #121B30; color: #C9D4E6; } .cx-theme:hover { border-color: var(--acc); color: #fff; }
+/* Danh sách xổ xuống của ô chọn do trình duyệt vẽ riêng, không chịu bộ lọc đảo màu: đặt thẳng màu sáng. */
+html[data-theme=light] select { color-scheme: light; }
+html[data-theme=light] select option, html[data-theme=light] select optgroup { background-color: #fff; color: #0A1020; }
